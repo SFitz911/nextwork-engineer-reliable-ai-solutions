@@ -1,0 +1,9 @@
+{
+  "Site is down for everyone in EU, checkout returns 500": {"priority": "P2", "team": "infra"},
+  "I was charged twice for my March invoice": {"priority": "P3", "team": "billing"},
+  "Possible security issue: someone hacked my account and changed the email": {"priority": "P2", "team": "support"},
+  "Password reset email never arrives": {"priority": "P2", "team": "auth"},
+  "How do I export my data to CSV?": {"priority": "P3", "team": "support"},
+  "Please refund my last order, it arrived broken": {"priority": "P2", "team": "billing"},
+  "Dashboard is slow and sometimes times out": {"priority": "P2", "team": "infra"}
+}

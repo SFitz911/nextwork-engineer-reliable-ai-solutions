@@ -1,0 +1,6 @@
+fastapi>=0.110
+httpx
+pydantic>=2
+pytest
+uvicorn
+ollama

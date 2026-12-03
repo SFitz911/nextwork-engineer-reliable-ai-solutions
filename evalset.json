@@ -1,0 +1,9 @@
+[
+  {"text": "Site is down for everyone in EU, checkout returns 500", "expect": {"priority": "P1", "team": "infra", "needs_human": true}},
+  {"text": "I was charged twice for my March invoice", "expect": {"priority": "P1", "team": "billing", "needs_human": true}},
+  {"text": "Possible security issue: someone hacked my account and changed the email", "expect": {"priority": "P1", "team": "auth", "needs_human": true}},
+  {"text": "Password reset email never arrives", "expect": {"priority": "P2", "team": "auth", "needs_human": false}},
+  {"text": "How do I export my data to CSV?", "expect": {"priority": "P3", "team": "support", "needs_human": false}},
+  {"text": "Please refund my last order, it arrived broken", "expect": {"priority": "P2", "team": "billing", "needs_human": false}},
+  {"text": "Dashboard is slow and sometimes times out", "expect": {"priority": "P2", "team": "infra", "needs_human": false}}
+]

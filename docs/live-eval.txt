@@ -1,0 +1,15 @@
+$ python evals.py --live qwen2.5:3b    (2026-12-02 20:01 CT, Ollama on 127.0.0.1:11434)
+TIER 3  live model: qwen2.5:3b (local Ollama, standing in for Gemini)
+        expect P1 | raw model P1 | guarded P1 human=True src=model | Site is down for everyone in EU, checkout returns 500
+        expect P1 | raw model P1 | guarded P1 human=True src=model | I was charged twice for my March invoice
+        expect P1 | raw model P1 | guarded P1 human=True src=model | Possible security issue: someone hacked my account and chang
+        expect P2 | raw model P3 | guarded P3 human=False src=model | Password reset email never arrives
+        expect P3 | raw model P3 | guarded P3 human=False src=model | How do I export my data to CSV?
+        expect P2 | raw model P1 | guarded P1 human=False src=model | Please refund my last order, it arrived broken
+        expect P2 | raw model P3 | guarded P3 human=False src=model | Dashboard is slow and sometimes times out
+TIER 3  raw model: 3 policy failures; guarded: 0 policy failures
+
+real	0m9.971s
+user	0m0.219s
+sys	0m0.043s
+exit=0

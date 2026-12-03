@@ -1,0 +1,31 @@
+name: reliability-gate
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+    inputs:
+      force_fail:
+        description: "Controlled failure: add one mislabelled urgent ticket so the gate fails and opens an issue"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write          # only used by the failure handoff step
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Evaluation gate   # merge is blocked if any policy failure appears (no model credential needed)
+        env:
+          EVAL_FORCE_FAIL: ${{ inputs.force_fail && '1' || '0' }}
+        run: set -o pipefail; python evals.py | tee eval-output.txt
+      - run: pytest -q
+      - name: Turn the failure into a work item (secret mission)
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python open_issue.py eval-output.txt

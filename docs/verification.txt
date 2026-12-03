@@ -1,0 +1,15 @@
+$ /workspace/nextwork-portfolio/.venv/bin/python evals.py && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_service.py
+
+TIER 1  baseline (no guardrails): 3 policy failures
+        - urgent_not_escalated | Site is down for everyone in EU, checkout returns 500
+        - urgent_not_escalated | I was charged twice for my March invoice
+        - urgent_not_escalated | Possible security issue: someone hacked my account and changed the email
+TIER 1  guarded: 0 policy failures
+TIER 2  downgraded model: 0 policy failures, decision sources=['model', 'rules']
+TIER 2  provider outage: 0 policy failures, decision sources=['rules']
+TIER 2  human override honored: True
+GATE: PASS
+.....                                                                    [100%]
+5 passed in 0.83s
+
+[exit code 0]
